@@ -2,6 +2,7 @@ package com.dfedorino.coursemanagement.domain.module;
 
 import com.dfedorino.coursemanagement.domain.BaseEntity;
 import com.dfedorino.coursemanagement.domain.assignment.AssignmentEntity;
+import com.dfedorino.coursemanagement.domain.quiz.LessonQuizEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,6 +10,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +24,7 @@ import lombok.ToString;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = {"module", "assignments"})
+@ToString(callSuper = true, exclude = {"module", "assignments", "quiz"})
 @Entity
 @Table(name = "lessons")
 public class LessonEntity extends BaseEntity {
@@ -47,5 +49,14 @@ public class LessonEntity extends BaseEntity {
         orphanRemoval = true
     )
     private List<AssignmentEntity> assignments = new ArrayList<>();
+
+    @OneToOne(
+        mappedBy = "lesson",
+        optional = false,
+        fetch = FetchType.LAZY, // TODO: verify it's lazy indeed
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private LessonQuizEntity quiz;
 
 }

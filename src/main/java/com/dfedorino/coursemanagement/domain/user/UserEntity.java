@@ -4,6 +4,7 @@ import com.dfedorino.coursemanagement.domain.BaseEntity;
 import com.dfedorino.coursemanagement.domain.assignment.SubmissionEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
+import com.dfedorino.coursemanagement.domain.quiz.QuizSubmissionEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -25,7 +26,13 @@ import lombok.ToString;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = {"profile", "coursesTaught", "enrollments", "submissions"})
+@ToString(callSuper = true, exclude = {
+    "profile",
+    "coursesTaught",
+    "enrollments",
+    "submissions",
+    "quizSubmissions"
+})
 @Entity
 @Table(name = "users")
 public class UserEntity extends BaseEntity {
@@ -49,6 +56,8 @@ public class UserEntity extends BaseEntity {
     )
     private ProfileEntity profile;
 
+    // TODO: consider hierarchy
+
     @OneToMany(mappedBy = "teacher", fetch = FetchType.LAZY)
     private List<CourseEntity> coursesTaught = new ArrayList<>();
 
@@ -57,4 +66,7 @@ public class UserEntity extends BaseEntity {
 
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
     private List<SubmissionEntity> submissions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
+    private List<QuizSubmissionEntity> quizSubmissions = new ArrayList<>();
 }

@@ -3,6 +3,7 @@ package com.dfedorino.coursemanagement.domain.course;
 import com.dfedorino.coursemanagement.domain.BaseEntity;
 import com.dfedorino.coursemanagement.domain.category.CategoryEntity;
 import com.dfedorino.coursemanagement.domain.module.ModuleEntity;
+import com.dfedorino.coursemanagement.domain.quiz.CourseQuizEntity;
 import com.dfedorino.coursemanagement.domain.tag.TagEntity;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import jakarta.persistence.CascadeType;
@@ -14,6 +15,7 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -31,7 +33,14 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = {"category", "teacher", "modules", "enrollments", "tags"})
+@ToString(callSuper = true, exclude = {
+    "category",
+    "teacher",
+    "modules",
+    "enrollments",
+    "tags",
+    "quiz"
+})
 @Entity
 @Table(name = "courses")
 public class CourseEntity extends BaseEntity {
@@ -73,4 +82,13 @@ public class CourseEntity extends BaseEntity {
         inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
     private Set<TagEntity> tags = new HashSet<>();
+
+    @OneToOne(
+        mappedBy = "course",
+        optional = false,
+        fetch = FetchType.LAZY, // TODO: verify it's lazy indeed
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private CourseQuizEntity quiz;
 }

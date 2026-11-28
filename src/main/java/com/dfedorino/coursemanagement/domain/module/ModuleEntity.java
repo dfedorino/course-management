@@ -2,6 +2,8 @@ package com.dfedorino.coursemanagement.domain.module;
 
 import com.dfedorino.coursemanagement.domain.BaseEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
+import com.dfedorino.coursemanagement.domain.quiz.ModuleQuizEntity;
+import com.dfedorino.coursemanagement.domain.quiz.QuizEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,6 +11,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,7 +26,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = {"course", "lessons"})
+@ToString(callSuper = true, exclude = {"course", "lessons", "quiz"})
 @Entity
 @Table(name = "modules")
 public class ModuleEntity extends BaseEntity {
@@ -44,4 +47,13 @@ public class ModuleEntity extends BaseEntity {
     @OneToMany(mappedBy = "module", fetch = FetchType.LAZY,
         cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LessonEntity> lessons = new ArrayList<>();
+
+    @OneToOne(
+        mappedBy = "module",
+        optional = false,
+        fetch = FetchType.LAZY, // TODO: verify it's lazy indeed
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private ModuleQuizEntity quiz;
 }
