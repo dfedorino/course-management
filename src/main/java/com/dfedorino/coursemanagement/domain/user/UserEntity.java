@@ -1,14 +1,19 @@
 package com.dfedorino.coursemanagement.domain.user;
 
 import com.dfedorino.coursemanagement.domain.BaseEntity;
+import com.dfedorino.coursemanagement.domain.course.CourseEntity;
+import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,7 +24,7 @@ import lombok.ToString;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = "profile")
+@ToString(callSuper = true, exclude = {"profile", "coursesTaught", "enrollments"})
 @Entity
 @Table(name = "users")
 public class UserEntity extends BaseEntity {
@@ -42,4 +47,10 @@ public class UserEntity extends BaseEntity {
         orphanRemoval = true
     )
     private ProfileEntity profile;
+
+    @OneToMany(mappedBy = "teacher", fetch = FetchType.LAZY)
+    private List<CourseEntity> coursesTaught = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
+    private List<EnrollmentEntity> enrollments = new ArrayList<>();
 }
