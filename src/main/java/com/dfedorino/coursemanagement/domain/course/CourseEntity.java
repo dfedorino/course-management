@@ -4,6 +4,7 @@ import com.dfedorino.coursemanagement.domain.BaseEntity;
 import com.dfedorino.coursemanagement.domain.category.CategoryEntity;
 import com.dfedorino.coursemanagement.domain.module.ModuleEntity;
 import com.dfedorino.coursemanagement.domain.quiz.CourseQuizEntity;
+import com.dfedorino.coursemanagement.domain.review.CourseReviewEntity;
 import com.dfedorino.coursemanagement.domain.tag.TagEntity;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import jakarta.persistence.CascadeType;
@@ -39,7 +40,8 @@ import java.util.Set;
     "modules",
     "enrollments",
     "tags",
-    "quiz"
+    "quiz",
+    "reviews"
 })
 @Entity
 @Table(name = "courses")
@@ -91,4 +93,7 @@ public class CourseEntity extends BaseEntity {
         orphanRemoval = true
     )
     private CourseQuizEntity quiz;
+
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+    private List<CourseReviewEntity> reviews = new ArrayList<>();
 }

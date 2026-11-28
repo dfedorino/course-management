@@ -5,6 +5,7 @@ import com.dfedorino.coursemanagement.domain.assignment.SubmissionEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
 import com.dfedorino.coursemanagement.domain.quiz.QuizSubmissionEntity;
+import com.dfedorino.coursemanagement.domain.review.CourseReviewEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,7 +32,8 @@ import lombok.ToString;
     "coursesTaught",
     "enrollments",
     "submissions",
-    "quizSubmissions"
+    "quizSubmissions",
+    "courseReviews"
 })
 @Entity
 @Table(name = "users")
@@ -69,4 +71,7 @@ public class UserEntity extends BaseEntity {
 
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
     private List<QuizSubmissionEntity> quizSubmissions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
+    private List<CourseReviewEntity> courseReviews = new ArrayList<>();
 }
