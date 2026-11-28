@@ -1,12 +1,17 @@
 package com.dfedorino.coursemanagement.domain.module;
 
 import com.dfedorino.coursemanagement.domain.BaseEntity;
+import com.dfedorino.coursemanagement.domain.assignment.AssignmentEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +22,7 @@ import lombok.ToString;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = "module")
+@ToString(callSuper = true, exclude = {"module", "assignments"})
 @Entity
 @Table(name = "lessons")
 public class LessonEntity extends BaseEntity {
@@ -34,5 +39,13 @@ public class LessonEntity extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "module_id", nullable = false)
     private ModuleEntity module;
+
+    @OneToMany(
+        mappedBy = "lesson",
+        fetch = FetchType.LAZY,
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private List<AssignmentEntity> assignments = new ArrayList<>();
 
 }

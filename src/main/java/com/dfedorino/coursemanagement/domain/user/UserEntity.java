@@ -1,6 +1,7 @@
 package com.dfedorino.coursemanagement.domain.user;
 
 import com.dfedorino.coursemanagement.domain.BaseEntity;
+import com.dfedorino.coursemanagement.domain.assignment.SubmissionEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
 import jakarta.persistence.CascadeType;
@@ -24,7 +25,7 @@ import lombok.ToString;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true, exclude = {"profile", "coursesTaught", "enrollments"})
+@ToString(callSuper = true, exclude = {"profile", "coursesTaught", "enrollments", "submissions"})
 @Entity
 @Table(name = "users")
 public class UserEntity extends BaseEntity {
@@ -53,4 +54,7 @@ public class UserEntity extends BaseEntity {
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<EnrollmentEntity> enrollments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
+    private List<SubmissionEntity> submissions = new ArrayList<>();
 }

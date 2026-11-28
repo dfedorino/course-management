@@ -63,12 +63,7 @@ public class CourseEntity extends BaseEntity {
     )
     private List<ModuleEntity> modules = new ArrayList<>();
 
-    @OneToMany(
-        mappedBy = "course",
-        fetch = FetchType.LAZY,
-        cascade = CascadeType.ALL,
-        orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
     private List<EnrollmentEntity> enrollments = new ArrayList<>();
 
     @ManyToMany(fetch = FetchType.LAZY)
