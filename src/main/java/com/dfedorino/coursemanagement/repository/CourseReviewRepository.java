@@ -5,4 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CourseReviewRepository extends JpaRepository<CourseReviewEntity, Long> {
 
+    boolean existsByCourseId(Long courseId);
 }

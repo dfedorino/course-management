@@ -2,13 +2,17 @@ package com.dfedorino.coursemanagement.util;
 
 import com.dfedorino.coursemanagement.domain.category.CategoryEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
+import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
+import com.dfedorino.coursemanagement.domain.course.EnrollmentStatus;
 import com.dfedorino.coursemanagement.domain.tag.TagEntity;
 import com.dfedorino.coursemanagement.domain.user.ProfileEntity;
 import com.dfedorino.coursemanagement.domain.user.Role;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import com.dfedorino.coursemanagement.repository.CourseRepository;
+import com.dfedorino.coursemanagement.repository.EnrollmentRepository;
 import com.dfedorino.coursemanagement.repository.ProfileRepository;
 import com.dfedorino.coursemanagement.repository.UserRepository;
+import java.time.LocalDateTime;
 import java.util.Collection;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -20,6 +24,7 @@ public class TestDataFactory {
     private final UserRepository userRepository;
     private final ProfileRepository profileRepository;
     private final CourseRepository courseRepository;
+    private final EnrollmentRepository enrollmentRepository;
 
     public UserEntity createStudent(String email) {
         UserEntity user = new UserEntity();
@@ -56,5 +61,14 @@ public class TestDataFactory {
             course.getTags().addAll(tags);
         }
         return courseRepository.save(course);
+    }
+
+    public EnrollmentEntity createEnrollment(UserEntity student, CourseEntity course) {
+        EnrollmentEntity enrollment = new EnrollmentEntity();
+        enrollment.setUser(student);
+        enrollment.setCourse(course);
+        enrollment.setStatus(EnrollmentStatus.ACTIVE);
+        enrollment.setEnrollDate(LocalDateTime.now());
+        return enrollmentRepository.save(enrollment);
     }
 }
