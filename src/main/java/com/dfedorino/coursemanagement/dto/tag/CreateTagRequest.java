@@ -1,6 +1,12 @@
 package com.dfedorino.coursemanagement.dto.tag;
 
-public record CreateTagRequest(String name) {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record CreateTagRequest(
+    @NotBlank @Size(max = 255)
+    String name
+) {
 
 }
 

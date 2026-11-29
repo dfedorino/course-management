@@ -1,5 +1,12 @@
 package com.dfedorino.coursemanagement.dto.tag;
 
-public record UpdateTagRequest(String name) {
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record UpdateTagRequest(
+    @Size(max = 255)
+    @Pattern(regexp = ".*\\S.*")
+    String name
+) {
 
 }
