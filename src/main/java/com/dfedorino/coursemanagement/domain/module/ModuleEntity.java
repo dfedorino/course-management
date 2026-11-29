@@ -3,7 +3,6 @@ package com.dfedorino.coursemanagement.domain.module;
 import com.dfedorino.coursemanagement.domain.BaseEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
 import com.dfedorino.coursemanagement.domain.quiz.ModuleQuizEntity;
-import com.dfedorino.coursemanagement.domain.quiz.QuizEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -50,7 +49,6 @@ public class ModuleEntity extends BaseEntity {
 
     @OneToOne(
         mappedBy = "module",
-        optional = false,
         fetch = FetchType.EAGER, // explicit is better than implicit
         cascade = CascadeType.ALL,
         orphanRemoval = true

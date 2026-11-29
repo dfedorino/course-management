@@ -55,7 +55,6 @@ public class LessonEntity extends BaseEntity {
 
     @OneToOne(
         mappedBy = "lesson",
-        optional = false,
         fetch = FetchType.EAGER, // explicit is better than implicit
         cascade = CascadeType.ALL,
         orphanRemoval = true

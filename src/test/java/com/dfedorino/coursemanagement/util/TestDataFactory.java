@@ -7,14 +7,12 @@ import com.dfedorino.coursemanagement.domain.course.EnrollmentStatus;
 import com.dfedorino.coursemanagement.domain.module.LessonEntity;
 import com.dfedorino.coursemanagement.domain.module.ModuleEntity;
 import com.dfedorino.coursemanagement.domain.tag.TagEntity;
-import com.dfedorino.coursemanagement.domain.user.ProfileEntity;
 import com.dfedorino.coursemanagement.domain.user.Role;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import com.dfedorino.coursemanagement.repository.CourseRepository;
 import com.dfedorino.coursemanagement.repository.EnrollmentRepository;
 import com.dfedorino.coursemanagement.repository.LessonRepository;
 import com.dfedorino.coursemanagement.repository.ModuleRepository;
-import com.dfedorino.coursemanagement.repository.ProfileRepository;
 import com.dfedorino.coursemanagement.repository.UserRepository;
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -26,7 +24,6 @@ import org.springframework.stereotype.Component;
 public class TestDataFactory {
 
     private final UserRepository userRepository;
-    private final ProfileRepository profileRepository;
     private final CourseRepository courseRepository;
     private final EnrollmentRepository enrollmentRepository;
     private final ModuleRepository moduleRepository;
@@ -46,14 +43,6 @@ public class TestDataFactory {
         user.setEmail(email);
         user.setRole(Role.TEACHER);
         return userRepository.save(user);
-    }
-
-    public ProfileEntity createProfileFor(UserEntity user) {
-        ProfileEntity profile = new ProfileEntity();
-        profile.setBio("Test bio");
-        profile.setAvatarUrl("https://example.com/avatar.png");
-        profile.setUser(user);
-        return profileRepository.save(profile);
     }
 
     public CourseEntity createCourse(CategoryEntity category, Collection<TagEntity> tags) {

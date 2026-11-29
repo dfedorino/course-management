@@ -3,12 +3,12 @@ package com.dfedorino.coursemanagement.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.dfedorino.coursemanagement.dto.profile.CreateProfileRequest;
+import com.dfedorino.coursemanagement.domain.user.Role;
 import com.dfedorino.coursemanagement.dto.profile.ProfileDto;
 import com.dfedorino.coursemanagement.dto.profile.UpdateProfileRequest;
+import com.dfedorino.coursemanagement.dto.user.CreateUserRequest;
+import com.dfedorino.coursemanagement.dto.user.UserDto;
 import com.dfedorino.coursemanagement.repository.exception.NotFoundException;
-import com.dfedorino.coursemanagement.service.exception.BusinessRuleException;
-import com.dfedorino.coursemanagement.util.TestDataFactory;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,85 +20,77 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 class ProfileServiceTest {
 
-    @Autowired
-    ProfileService profileService;
-    @Autowired
-    UserService userService;
-    @Autowired
-    TestDataFactory factory;
+    @Autowired ProfileService profileService;
+    @Autowired UserService userService;
 
-    @Test
-    void createProfile_savesProfile() {
-        var user = factory.createStudent("profile@example.com");
-
-        ProfileDto dto = profileService.createProfile(user.getId(),
-            new CreateProfileRequest("Hello", "https://example.com/a.png"));
-
-        assertThat(dto.id()).isNotNull();
-        assertThat(dto.userId()).isEqualTo(user.getId());
-        assertThat(dto.bio()).isEqualTo("Hello");
-        assertThat(profileService.findProfileByUserId(user.getId())).isPresent();
+    private UserDto createUser(String email) {
+        return userService.createUser(new CreateUserRequest("U", email, Role.STUDENT));
     }
 
     @Test
-    void createProfile_missingUser_throws() {
-        assertThatThrownBy(() -> profileService.createProfile(999L,
-            new CreateProfileRequest("x", null)))
-            .isInstanceOf(NotFoundException.class);
-    }
+    void findProfileByUserId_newUser_returnsEmptyProfile() {
+        UserDto user = createUser("p1@example.com");
 
-    @Test
-    void createProfile_alreadyExists_throws() {
-        var user = factory.createStudent("dup-profile@example.com");
-        profileService.createProfile(user.getId(), new CreateProfileRequest("a", null));
-
-        assertThatThrownBy(() -> profileService.createProfile(user.getId(),
-            new CreateProfileRequest("b", null)))
-            .isInstanceOf(BusinessRuleException.class);
-    }
-
-    @Test
-    void createProfile_deletedUser_throws() {
-        var user = factory.createStudent("del-user@example.com");
-        userService.deleteUser(user.getId());
-
-        assertThatThrownBy(() -> profileService.createProfile(user.getId(),
-            new CreateProfileRequest("x", null)))
-            .isInstanceOf(NotFoundException.class);
+        assertThat(profileService.findProfileByUserId(user.id()))
+            .isPresent()
+            .get()
+            .satisfies(p -> {
+                assertThat(p.userId()).isEqualTo(user.id());
+                assertThat(p.bio()).isNull();
+                assertThat(p.avatarUrl()).isNull();
+            });
     }
 
     @Test
     void findProfileByUserId_missing_returnsEmpty() {
-        var user = factory.createStudent("no-profile@example.com");
-        assertThat(profileService.findProfileByUserId(user.getId())).isEmpty();
+        assertThat(profileService.findProfileByUserId(999L)).isEmpty();
     }
 
     @Test
     void findProfileByUserId_deletedUser_returnsEmpty() {
-        var user = factory.createStudent("del-prof@example.com");
-        profileService.createProfile(user.getId(), new CreateProfileRequest("x", null));
-        userService.deleteUser(user.getId());
+        UserDto user = createUser("p-del@example.com");
+        userService.deleteUser(user.id());
 
-        assertThat(profileService.findProfileByUserId(user.getId())).isEmpty();
+        assertThat(profileService.findProfileByUserId(user.id())).isEmpty();
     }
 
     @Test
-    void updateProfile_changesFields() {
-        var user = factory.createStudent("upd-profile@example.com");
-        profileService.createProfile(user.getId(),
-            new CreateProfileRequest("old", "https://old.png"));
+    void updateProfile_setsFields() {
+        UserDto user = createUser("p2@example.com");
 
-        ProfileDto updated = profileService.updateProfile(user.getId(),
-            new UpdateProfileRequest("new", null));
+        ProfileDto updated = profileService.updateProfile(user.id(),
+            new UpdateProfileRequest("Hello", "http://a.png"));
 
-        assertThat(updated.bio()).isEqualTo("new");
-        assertThat(updated.avatarUrl()).isEqualTo("https://old.png"); // null ignored
+        assertThat(updated.bio()).isEqualTo("Hello");
+        assertThat(updated.avatarUrl()).isEqualTo("http://a.png");
+    }
+
+    @Test
+    void updateProfile_partialUpdate_nullIgnored() {
+        UserDto user = createUser("p3@example.com");
+        profileService.updateProfile(user.id(),
+            new UpdateProfileRequest("bio", "http://old.png"));
+
+        ProfileDto updated = profileService.updateProfile(user.id(),
+            new UpdateProfileRequest("new bio", null));
+
+        assertThat(updated.bio()).isEqualTo("new bio");
+        assertThat(updated.avatarUrl()).isEqualTo("http://old.png"); // null ignored
     }
 
     @Test
     void updateProfile_missing_throws() {
-        var user = factory.createStudent("no-upd@example.com");
-        assertThatThrownBy(() -> profileService.updateProfile(user.getId(),
+        assertThatThrownBy(() -> profileService.updateProfile(999L,
+            new UpdateProfileRequest("x", null)))
+            .isInstanceOf(NotFoundException.class);
+    }
+
+    @Test
+    void updateProfile_deletedUser_throws() {
+        UserDto user = createUser("p4@example.com");
+        userService.deleteUser(user.id());
+
+        assertThatThrownBy(() -> profileService.updateProfile(user.id(),
             new UpdateProfileRequest("x", null)))
             .isInstanceOf(NotFoundException.class);
     }

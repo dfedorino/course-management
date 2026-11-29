@@ -6,14 +6,13 @@ import com.dfedorino.coursemanagement.domain.course.CourseEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
 import com.dfedorino.coursemanagement.domain.quiz.QuizSubmissionEntity;
 import com.dfedorino.coursemanagement.domain.review.CourseReviewEntity;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -53,13 +52,8 @@ public class UserEntity extends BaseEntity {
     @Column(nullable = false, length = 20)
     private Role role;
 
-    @OneToOne(
-        mappedBy = "user",
-        optional = false,
-        fetch = FetchType.EAGER, // explicit is better than implicit
-        cascade = CascadeType.ALL
-    )
-    private ProfileEntity profile;
+    @Embedded
+    private Profile profile;
 
     @OneToMany(mappedBy = "teacher", fetch = FetchType.LAZY)
     private List<CourseEntity> coursesTaught = new ArrayList<>();

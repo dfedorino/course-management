@@ -1,5 +1,6 @@
 package com.dfedorino.coursemanagement.service;
 
+import com.dfedorino.coursemanagement.domain.user.Profile;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import com.dfedorino.coursemanagement.dto.user.CreateUserRequest;
 import com.dfedorino.coursemanagement.dto.user.UpdateUserRequest;
@@ -29,6 +30,7 @@ public class UserService {
             throw new BusinessRuleException("User with email already exists: " + request.email());
         }
         UserEntity entity = userMapper.toEntity(request);
+        entity.setProfile(new Profile());
         return userMapper.toDto(userRepository.save(entity));
     }
 
