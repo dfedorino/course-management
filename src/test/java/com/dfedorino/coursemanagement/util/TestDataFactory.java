@@ -4,12 +4,16 @@ import com.dfedorino.coursemanagement.domain.category.CategoryEntity;
 import com.dfedorino.coursemanagement.domain.course.CourseEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentStatus;
+import com.dfedorino.coursemanagement.domain.module.LessonEntity;
+import com.dfedorino.coursemanagement.domain.module.ModuleEntity;
 import com.dfedorino.coursemanagement.domain.tag.TagEntity;
 import com.dfedorino.coursemanagement.domain.user.ProfileEntity;
 import com.dfedorino.coursemanagement.domain.user.Role;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import com.dfedorino.coursemanagement.repository.CourseRepository;
 import com.dfedorino.coursemanagement.repository.EnrollmentRepository;
+import com.dfedorino.coursemanagement.repository.LessonRepository;
+import com.dfedorino.coursemanagement.repository.ModuleRepository;
 import com.dfedorino.coursemanagement.repository.ProfileRepository;
 import com.dfedorino.coursemanagement.repository.UserRepository;
 import java.time.LocalDateTime;
@@ -25,6 +29,8 @@ public class TestDataFactory {
     private final ProfileRepository profileRepository;
     private final CourseRepository courseRepository;
     private final EnrollmentRepository enrollmentRepository;
+    private final ModuleRepository moduleRepository;
+    private final LessonRepository lessonRepository;
 
     public UserEntity createStudent(String email) {
         UserEntity user = new UserEntity();
@@ -70,5 +76,21 @@ public class TestDataFactory {
         enrollment.setStatus(EnrollmentStatus.ACTIVE);
         enrollment.setEnrollDate(LocalDateTime.now());
         return enrollmentRepository.save(enrollment);
+    }
+
+    public ModuleEntity createModule(CourseEntity course, int orderIndex) {
+        ModuleEntity module = new ModuleEntity();
+        module.setTitle("Test Module " + orderIndex);
+        module.setOrderIndex(orderIndex);
+        module.setCourse(course);
+        return moduleRepository.save(module);
+    }
+
+    public LessonEntity createLesson(ModuleEntity module, int orderIndex) {
+        LessonEntity lesson = new LessonEntity();
+        lesson.setTitle("Test Lesson " + orderIndex);
+        lesson.setOrderIndex(orderIndex);
+        lesson.setModule(module);
+        return lessonRepository.save(lesson);
     }
 }

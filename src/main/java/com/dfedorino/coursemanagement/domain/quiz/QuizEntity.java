@@ -39,7 +39,12 @@ public abstract class QuizEntity extends BaseEntity {
         cascade = CascadeType.ALL, orphanRemoval = true)
     private List<QuestionEntity> questions = new ArrayList<>();
 
-    @OneToMany(mappedBy = "quiz", fetch = FetchType.LAZY)
+    @OneToMany(
+        mappedBy = "quiz",
+        fetch = FetchType.LAZY,
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
     private List<QuizSubmissionEntity> quizSubmissions = new ArrayList<>();
 
     protected QuizEntity(String title, Integer timeLimit) {

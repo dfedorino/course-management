@@ -32,6 +32,9 @@ public class LessonEntity extends BaseEntity {
     @Column(nullable = false)
     private String title;
 
+    @Column(name = "order_index", nullable = false)
+    private Integer orderIndex;
+
     @Column(columnDefinition = "text")
     private String content;
 
