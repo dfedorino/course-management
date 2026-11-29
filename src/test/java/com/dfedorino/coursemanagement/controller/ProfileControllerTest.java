@@ -8,7 +8,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.dfedorino.coursemanagement.domain.user.Role;
 import com.dfedorino.coursemanagement.dto.user.CreateUserRequest;
 import com.dfedorino.coursemanagement.dto.user.UserDto;
-import com.dfedorino.coursemanagement.service.ProfileService;
 import com.dfedorino.coursemanagement.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +17,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -29,11 +27,7 @@ class ProfileControllerTest {
     @Autowired
     MockMvc mockMvc;
     @Autowired
-    ObjectMapper objectMapper;
-    @Autowired
     UserService userService;
-    @Autowired
-    ProfileService profileService;
 
     private UserDto createUser(String email) {
         return userService.createUser(new CreateUserRequest("U", email, Role.STUDENT));
