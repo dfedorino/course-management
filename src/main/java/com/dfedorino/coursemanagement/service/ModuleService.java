@@ -30,6 +30,7 @@ public class ModuleService {
             .orElseThrow(() -> new NotFoundException("Course not found: " + request.courseId()));
         ModuleEntity module = moduleMapper.toEntity(request);
         module.setCourse(course);
+        course.getModules().add(module);
         return moduleMapper.toDto(moduleRepository.save(module));
     }
 
@@ -57,6 +58,8 @@ public class ModuleService {
     @Transactional
     public void deleteModule(Long id) {
         ModuleEntity module = findModuleEntity(id);
+        CourseEntity course = module.getCourse();
+        course.getModules().remove(module);
         moduleRepository.delete(module);
     }
 

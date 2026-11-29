@@ -54,6 +54,9 @@ public class SubmissionService {
         submission.setAssignment(assignment);
         submission.setContent(request.content());
         submission.setSubmittedAt(LocalDateTime.now());
+
+        assignment.getSubmissions().add(submission);
+
         return submissionMapper.toDto(submissionRepository.save(submission));
     }
 

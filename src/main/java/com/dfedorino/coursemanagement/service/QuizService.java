@@ -114,6 +114,12 @@ public class QuizService {
     @Transactional
     public void deleteQuiz(Long id) {
         QuizEntity quiz = findQuizEntity(id);
+        switch (quiz) {
+            case LessonQuizEntity lq -> lq.getLesson().setQuiz(null);
+            case ModuleQuizEntity mq -> mq.getModule().setQuiz(null);
+            case CourseQuizEntity cq -> cq.getCourse().setQuiz(null);
+            default -> throw new IllegalStateException("Unknown quiz type: " + quiz.getClass());
+        }
         quizRepository.delete(quiz);
     }
 
@@ -121,6 +127,7 @@ public class QuizService {
     public void deleteQuestion(Long questionId) {
         QuestionEntity question = questionRepository.findById(questionId)
             .orElseThrow(() -> new NotFoundException("Question not found: " + questionId));
+        question.getQuiz().getQuestions().remove(question);
         questionRepository.delete(question);
     }
 
@@ -128,7 +135,7 @@ public class QuizService {
     public void deleteAnswerOption(Long answerOptionId) {
         AnswerOptionEntity option = answerOptionRepository.findById(answerOptionId)
             .orElseThrow(() -> new NotFoundException("Answer option not found: " + answerOptionId));
-        answerOptionRepository.delete(option);
+        option.getQuestion().getAnswerOptions().remove(option);
     }
 
     // ---------- questions ----------
@@ -141,6 +148,9 @@ public class QuizService {
         QuestionEntity question = questionMapper.toEntity(request);
         question.setType(type);
         question.setQuiz(quiz);
+
+        quiz.getQuestions().add(question);
+
         return questionMapper.toDto(questionRepository.save(question));
     }
 
@@ -151,6 +161,9 @@ public class QuizService {
 
         AnswerOptionEntity option = answerOptionMapper.toEntity(request);
         option.setQuestion(question);
+
+        question.getAnswerOptions().add(option);
+
         return answerOptionMapper.toDto(answerOptionRepository.save(option));
     }
 

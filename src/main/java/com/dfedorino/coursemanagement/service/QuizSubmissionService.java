@@ -52,6 +52,9 @@ public class QuizSubmissionService {
         submission.setStudent(student);
         submission.setScore(score);
         submission.setTakenAt(LocalDateTime.now());
+
+        quiz.getQuizSubmissions().add(submission);
+
         return quizSubmissionMapper.toDto(quizSubmissionRepository.save(submission));
     }
 

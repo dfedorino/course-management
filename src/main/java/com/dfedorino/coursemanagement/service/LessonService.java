@@ -30,6 +30,7 @@ public class LessonService {
             .orElseThrow(() -> new NotFoundException("Module not found: " + request.moduleId()));
         LessonEntity lesson = lessonMapper.toEntity(request);
         lesson.setModule(module);
+        module.getLessons().add(lesson);
         return lessonMapper.toDto(lessonRepository.save(lesson));
     }
 
@@ -57,6 +58,8 @@ public class LessonService {
     @Transactional
     public void deleteLesson(Long id) {
         LessonEntity lesson = findLessonEntity(id);
+        ModuleEntity module = lesson.getModule();
+        module.getLessons().remove(lesson);
         lessonRepository.delete(lesson);
     }
 

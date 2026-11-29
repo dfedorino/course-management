@@ -30,6 +30,7 @@ public class AssignmentService {
             .orElseThrow(() -> new NotFoundException("Lesson not found: " + request.lessonId()));
         AssignmentEntity assignment = assignmentMapper.toEntity(request);
         assignment.setLesson(lesson);
+        lesson.getAssignments().add(assignment);
         return assignmentMapper.toDto(assignmentRepository.save(assignment));
     }
 
@@ -55,6 +56,8 @@ public class AssignmentService {
     @Transactional
     public void deleteAssignment(Long id) {
         AssignmentEntity assignment = findAssignmentEntity(id);
+        LessonEntity lesson = assignment.getLesson();
+        lesson.getAssignments().remove(assignment);
         assignmentRepository.delete(assignment);
     }
 

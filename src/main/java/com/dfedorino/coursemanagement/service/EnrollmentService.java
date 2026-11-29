@@ -51,6 +51,9 @@ public class EnrollmentService {
         enrollment.setStatus(EnrollmentStatus.ACTIVE);
         enrollment.setEnrollDate(LocalDateTime.now());
 
+        student.getEnrollments().add(enrollment);
+        course.getEnrollments().add(enrollment);
+
         return enrollmentMapper.toDto(enrollmentRepository.save(enrollment));
     }
 
