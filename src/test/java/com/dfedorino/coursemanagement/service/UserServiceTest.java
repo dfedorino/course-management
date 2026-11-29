@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.dfedorino.coursemanagement.domain.user.Role;
+import com.dfedorino.coursemanagement.domain.user.UserEntity;
 import com.dfedorino.coursemanagement.dto.user.CreateUserRequest;
 import com.dfedorino.coursemanagement.dto.user.UpdateUserRequest;
 import com.dfedorino.coursemanagement.dto.user.UserDto;
@@ -48,6 +49,13 @@ class UserServiceTest {
     @Test
     void findUserById_missing_returnsEmpty() {
         assertThat(userService.findUserById(999L)).isEmpty();
+    }
+
+    @Test
+    void findUserById_deleted_returnsEmpty() {
+        UserEntity toBeDeleted = factory.createStudent("deleted@example.com");
+        userService.deleteUser(toBeDeleted.getId());
+        assertThat(userService.findUserById(toBeDeleted.getId())).isEmpty();
     }
 
     @Test

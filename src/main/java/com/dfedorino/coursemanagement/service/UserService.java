@@ -34,7 +34,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public Optional<UserDto> findUserById(Long id) {
-        return userRepository.findById(id)
+        return userRepository.findByIdAndDeletedAtIsNull(id)
             .map(userMapper::toDto);
     }
 

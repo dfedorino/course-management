@@ -56,13 +56,10 @@ public class UserEntity extends BaseEntity {
     @OneToOne(
         mappedBy = "user",
         optional = false,
-        fetch = FetchType.LAZY, // TODO: verify it's lazy indeed
-        cascade = CascadeType.ALL,
-        orphanRemoval = true
+        fetch = FetchType.EAGER, // explicit is better than implicit
+        cascade = CascadeType.ALL
     )
     private ProfileEntity profile;
-
-    // TODO: consider hierarchy
 
     @OneToMany(mappedBy = "teacher", fetch = FetchType.LAZY)
     private List<CourseEntity> coursesTaught = new ArrayList<>();

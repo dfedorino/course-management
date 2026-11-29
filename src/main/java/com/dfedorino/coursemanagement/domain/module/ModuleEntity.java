@@ -51,7 +51,7 @@ public class ModuleEntity extends BaseEntity {
     @OneToOne(
         mappedBy = "module",
         optional = false,
-        fetch = FetchType.LAZY, // TODO: verify it's lazy indeed
+        fetch = FetchType.EAGER, // explicit is better than implicit
         cascade = CascadeType.ALL,
         orphanRemoval = true
     )

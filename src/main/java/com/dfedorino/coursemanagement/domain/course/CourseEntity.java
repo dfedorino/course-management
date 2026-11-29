@@ -88,7 +88,7 @@ public class CourseEntity extends BaseEntity {
     @OneToOne(
         mappedBy = "course",
         optional = false,
-        fetch = FetchType.LAZY, // TODO: verify it's lazy indeed
+        fetch = FetchType.EAGER, // explicit is better than implicit
         cascade = CascadeType.ALL,
         orphanRemoval = true
     )
