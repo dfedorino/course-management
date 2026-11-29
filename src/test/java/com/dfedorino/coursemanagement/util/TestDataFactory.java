@@ -6,6 +6,7 @@ import com.dfedorino.coursemanagement.domain.course.EnrollmentEntity;
 import com.dfedorino.coursemanagement.domain.course.EnrollmentStatus;
 import com.dfedorino.coursemanagement.domain.module.LessonEntity;
 import com.dfedorino.coursemanagement.domain.module.ModuleEntity;
+import com.dfedorino.coursemanagement.domain.quiz.LessonQuizEntity;
 import com.dfedorino.coursemanagement.domain.tag.TagEntity;
 import com.dfedorino.coursemanagement.domain.user.Role;
 import com.dfedorino.coursemanagement.domain.user.UserEntity;
@@ -13,6 +14,7 @@ import com.dfedorino.coursemanagement.repository.CourseRepository;
 import com.dfedorino.coursemanagement.repository.EnrollmentRepository;
 import com.dfedorino.coursemanagement.repository.LessonRepository;
 import com.dfedorino.coursemanagement.repository.ModuleRepository;
+import com.dfedorino.coursemanagement.repository.QuizRepository;
 import com.dfedorino.coursemanagement.repository.UserRepository;
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -28,6 +30,7 @@ public class TestDataFactory {
     private final EnrollmentRepository enrollmentRepository;
     private final ModuleRepository moduleRepository;
     private final LessonRepository lessonRepository;
+    private final QuizRepository quizRepository;
 
     public UserEntity createStudent(String email) {
         UserEntity user = new UserEntity();
@@ -81,5 +84,10 @@ public class TestDataFactory {
         lesson.setOrderIndex(orderIndex);
         lesson.setModule(module);
         return lessonRepository.save(lesson);
+    }
+
+    public LessonQuizEntity createLessonQuiz(LessonEntity lesson, String title) {
+        LessonQuizEntity quiz = new LessonQuizEntity(title, 30, lesson);
+        return quizRepository.save(quiz);
     }
 }
