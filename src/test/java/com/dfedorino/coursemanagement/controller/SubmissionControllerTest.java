@@ -149,6 +149,21 @@ class SubmissionControllerTest {
             .andExpect(status().isNotFound());
     }
 
+    @Test
+    void submit_secondAttempt_returns409() throws Exception {
+        AssignmentDto assignment = createAssignment(null, null);
+        UserDto student = createStudent("sc-second@example.com");
+        submissionService.submit(new CreateSubmissionRequest(assignment.id(), student.id(), "v1"));
+
+        var body = new CreateSubmissionRequest(assignment.id(), student.id(), "v2");
+
+        mockMvc.perform(post("/api/submissions")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(body)))
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.message").value(containsString("already submitted")));
+    }
+
     // ---------- find ----------
 
     @Test

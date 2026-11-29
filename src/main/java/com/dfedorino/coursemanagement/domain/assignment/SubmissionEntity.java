@@ -8,6 +8,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,7 +23,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @ToString(callSuper = true, exclude = {"assignment", "student"})
 @Entity
-@Table(name = "submissions")
+@Table(name = "submissions",
+    uniqueConstraints = @UniqueConstraint(
+        name = "uk_submission_student_assignment",
+        columnNames = {"student_id", "assignment_id"}))
 public class SubmissionEntity extends BaseEntity {
 
     @Column(name = "submitted_at", nullable = false)

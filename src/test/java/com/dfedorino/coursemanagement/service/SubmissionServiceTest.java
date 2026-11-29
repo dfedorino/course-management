@@ -107,7 +107,8 @@ class SubmissionServiceTest {
 
         assertThatThrownBy(() -> submissionService.submit(
             new CreateSubmissionRequest(assignment.id(), student.id(), "x")))
-            .isInstanceOf(NotFoundException.class);
+            .isInstanceOf(BusinessRuleException.class)
+            .hasMessageContaining("deleted");
     }
 
     @Test
@@ -133,15 +134,15 @@ class SubmissionServiceTest {
     }
 
     @Test
-    void submit_multipleTimes_allowed() {
+    void submit_secondAttempt_throws() {
         AssignmentDto assignment = createAssignment(null, null);
-        UserDto student = createStudent("s4@example.com");
-
+        UserDto student = createStudent("s-second@example.com");
         submissionService.submit(new CreateSubmissionRequest(assignment.id(), student.id(), "v1"));
-        submissionService.submit(new CreateSubmissionRequest(assignment.id(), student.id(), "v2"));
 
-        List<SubmissionDto> list = submissionService.findSubmissionsByAssignmentId(assignment.id());
-        assertThat(list).hasSize(2);
+        assertThatThrownBy(() -> submissionService.submit(
+            new CreateSubmissionRequest(assignment.id(), student.id(), "v2")))
+            .isInstanceOf(BusinessRuleException.class)
+            .hasMessageContaining("already submitted");
     }
 
     // ---------- find ----------

@@ -33,7 +33,7 @@ public class SubmissionService {
 
     @Transactional
     public SubmissionDto submit(CreateSubmissionRequest request) {
-        UserEntity student = userRepository.findByIdAndDeletedAtIsNull(request.studentId())
+        UserEntity student = userRepository.findById(request.studentId())
             .orElseThrow(() -> new NotFoundException("Student not found: " + request.studentId()));
         if (student.getDeletedAt() != null) {
             throw new BusinessRuleException("Student " + request.studentId() + " is deleted");
@@ -49,14 +49,16 @@ public class SubmissionService {
             throw new BusinessRuleException("Assignment deadline passed: " + assignment.getDueDate());
         }
 
+        if (submissionRepository.existsByStudentIdAndAssignmentId(student.getId(), assignment.getId())) {
+            throw new BusinessRuleException(
+                "Student " + student.getId() + " already submitted assignment " + assignment.getId());
+        }
+
         SubmissionEntity submission = new SubmissionEntity();
         submission.setStudent(student);
         submission.setAssignment(assignment);
         submission.setContent(request.content());
         submission.setSubmittedAt(LocalDateTime.now());
-
-        assignment.getSubmissions().add(submission);
-
         return submissionMapper.toDto(submissionRepository.save(submission));
     }
 

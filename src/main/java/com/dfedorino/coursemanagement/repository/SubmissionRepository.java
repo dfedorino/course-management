@@ -9,4 +9,6 @@ public interface SubmissionRepository extends JpaRepository<SubmissionEntity, Lo
     List<SubmissionEntity> findAllByAssignmentIdAndStudentDeletedAtIsNull(Long assignmentId);
 
     List<SubmissionEntity> findAllByStudentIdAndStudentDeletedAtIsNull(Long studentId);
+
+    boolean existsByStudentIdAndAssignmentId(Long studentId, Long assignmentId);
 }
