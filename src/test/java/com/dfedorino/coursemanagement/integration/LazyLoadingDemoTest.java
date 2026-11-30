@@ -1,4 +1,4 @@
-package com.dfedorino.coursemanagement.scenario;
+package com.dfedorino.coursemanagement.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
