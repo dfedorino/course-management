@@ -1,22 +1,13 @@
 spring:
   application:
     name: course-management
-
-  datasource:
-    url: jdbc:postgresql://localhost:5432/course_management
-    username: postgres # TODO: move to env
-    password: postgres # TODO: move to env
-    driver-class-name: org.postgresql.Driver
-
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   jpa:
-    hibernate:
-      ddl-auto: none # TODO: update after adding entities
-    show-sql: true
+    open-in-view: false
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-    open-in-view: false
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
